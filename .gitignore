@@ -166,3 +166,8 @@ Thumbs.db
 # Temporary files
 *.tmp
 *.temp
+
+# Backup files and directories
+school-website-backup/
+backup/
+*.backup
