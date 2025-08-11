@@ -1,0 +1,235 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Admissions - M.N.R.I. High School{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/admissions.css' %}">
+{% endblock %}
+
+{% block content %}
+    <!-- Success Notification -->
+    {% if success %}
+    <div class="success-notification" id="successNotification">
+        <div class="notification-content">
+            <i class="fas fa-check-circle"></i>
+            <div class="notification-text">
+                <h3>Application Submitted Successfully!</h3>
+                <p>Thank you for your application. We will review your information and contact you soon.</p>
+            </div>
+            <button class="notification-close" onclick="closeNotification()">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+    </div>
+    {% endif %}
+
+    <!-- Hero Section -->
+    <section class="admission-hero">
+        <div class="hero-content">
+            <h1 class="hero-title">Welcome to M.N.R.I High School</h1>
+            <p class="hero-subtitle">Join M.N.R.I. High School Today</p>
+            <div class="hero-features">
+                <div class="feature">
+                    <i class="fas fa-graduation-cap"></i>
+                    <span>Quality Education</span>
+                </div>
+                <div class="feature">
+                    <i class="fas fa-users"></i>
+                    <span>Expert Teachers</span>
+                </div>
+                <div class="feature">
+                    <i class="fas fa-trophy"></i>
+                    <span>Excellence</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Simple Admission Form -->
+    <section class="admission-form-section">
+        <div class="container">
+            <div class="form-wrapper">
+                <div class="simple-form">
+                    <div class="form-header">
+                        <h2>Student Application Form</h2>
+                        <p>Please fill out all required fields to complete your application</p>
+                    </div>
+
+                    <form method="POST" class="admission-form">
+                        {% csrf_token %}
+                        
+                        <!-- Student Information -->
+                        <div class="form-section">
+                            <h3><i class="fas fa-user-graduate"></i> Student Information</h3>
+                            
+                            <div class="form-group">
+                                <label for="{{ form.student_name.id_for_label }}">Student Name *</label>
+                                {% if form.student_name.errors %}
+                                <div class="error-message">
+                                    {% for error in form.student_name.errors %}
+                                        {{ error }}
+                                    {% endfor %}
+                                </div>
+                                {% endif %}
+                                {{ form.student_name }}
+                            </div>
+
+                            <div class="form-group">
+                                <label for="{{ form.date_of_birth.id_for_label }}">Date of Birth *</label>
+                                {% if form.date_of_birth.errors %}
+                                <div class="error-message">
+                                    {% for error in form.date_of_birth.errors %}
+                                        {{ error }}
+                                    {% endfor %}
+                                </div>
+                                {% endif %}
+                                {{ form.date_of_birth }}
+                            </div>
+
+                            <div class="form-group">
+                                <label for="{{ form.grade_applying.id_for_label }}">Grade Applying For *</label>
+                                {% if form.grade_applying.errors %}
+                                <div class="error-message">
+                                    {% for error in form.grade_applying.errors %}
+                                        {{ error }}
+                                    {% endfor %}
+                                </div>
+                                {% endif %}
+                                {{ form.grade_applying }}
+                            </div>
+
+                            <div class="form-group">
+                                <label for="{{ form.previous_school.id_for_label }}">Previous School (Optional)</label>
+                                {% if form.previous_school.errors %}
+                                <div class="error-message">
+                                    {% for error in form.previous_school.errors %}
+                                        {{ error }}
+                                    {% endfor %}
+                                </div>
+                                {% endif %}
+                                {{ form.previous_school }}
+                            </div>
+                        </div>
+
+                        <!-- Parent Information -->
+                        <div class="form-section">
+                            <h3><i class="fas fa-users"></i> Parent/Guardian Information</h3>
+                            
+                            <div class="form-group">
+                                <label for="{{ form.parent_name.id_for_label }}">Parent/Guardian Name *</label>
+                                {% if form.parent_name.errors %}
+                                <div class="error-message">
+                                    {% for error in form.parent_name.errors %}
+                                        {{ error }}
+                                    {% endfor %}
+                                </div>
+                                {% endif %}
+                                {{ form.parent_name }}
+                            </div>
+                        </div>
+
+                        <!-- Contact Information -->
+                        <div class="form-section">
+                            <h3><i class="fas fa-address-book"></i> Contact Information</h3>
+                            
+                            <div class="form-group">
+                                <label for="{{ form.email.id_for_label }}">Email Address *</label>
+                                {% if form.email.errors %}
+                                <div class="error-message">
+                                    {% for error in form.email.errors %}
+                                        {{ error }}
+                                    {% endfor %}
+                                </div>
+                                {% endif %}
+                                {{ form.email }}
+                            </div>
+
+                            <div class="form-group">
+                                <label for="{{ form.phone.id_for_label }}">Phone Number *</label>
+                                {% if form.phone.errors %}
+                                <div class="error-message">
+                                    {% for error in form.phone.errors %}
+                                        {{ error }}
+                                    {% endfor %}
+                                </div>
+                                {% endif %}
+                                {{ form.phone }}
+                            </div>
+
+                            <div class="form-group">
+                                <label for="{{ form.address.id_for_label }}">Address *</label>
+                                {% if form.address.errors %}
+                                <div class="error-message">
+                                    {% for error in form.address.errors %}
+                                        {{ error }}
+                                    {% endfor %}
+                                </div>
+                                {% endif %}
+                                {{ form.address }}
+                            </div>
+                        </div>
+
+                        <!-- Additional Information -->
+                        <div class="form-section">
+                            <h3><i class="fas fa-info-circle"></i> Additional Information</h3>
+                            
+                            <div class="form-group">
+                                <label for="{{ form.additional_info.id_for_label }}">Additional Information (Optional)</label>
+                                {% if form.additional_info.errors %}
+                                <div class="error-message">
+                                    {% for error in form.additional_info.errors %}
+                                        {{ error }}
+                                    {% endfor %}
+                                </div>
+                                {% endif %}
+                                {{ form.additional_info }}
+                                <small>Please include any special requirements, medical conditions, or other relevant information.</small>
+                            </div>
+                        </div>
+
+                        <div class="form-submit">
+                            <button type="submit" class="btn-success">
+                                <i class="fas fa-paper-plane"></i>
+                                Submit Application
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Choose Us Section -->
+    <section class="why-choose-us">
+        <div class="container">
+            <h2>Why Choose M.N.R.I. High School?</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <i class="fas fa-graduation-cap"></i>
+                    <h3>Quality Education</h3>
+                    <p>Comprehensive curriculum designed to foster academic excellence and personal growth.</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-users"></i>
+                    <h3>Expert Teachers</h3>
+                    <p>Experienced educators committed to nurturing each student's potential.</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-heart"></i>
+                    <h3>Nurturing Environment</h3>
+                    <p>Safe and supportive atmosphere where students can thrive and succeed.</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-trophy"></i>
+                    <h3>Proven Excellence</h3>
+                    <p>Track record of academic achievement and student success.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'js/admissions.js' %}"></script>
+{% endblock %}

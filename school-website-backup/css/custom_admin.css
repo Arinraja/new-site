@@ -1,0 +1,43 @@
+/* 🌊 Soft Blue Django Admin Theme */
+body, .module, .form-row, .selector-chosen {
+    background-color: #f7fbff !important;
+    color: #003366 !important;
+}
+
+a {
+    color: #0056b3 !important;
+}
+
+a:visited {
+    color: #336699 !important;
+}
+
+#header {
+    background-color: #d0e7ff !important;
+    color: #003366 !important;
+    border-bottom: 2px solid #0056b3 !important;
+}
+
+#header h1 a {
+    color: #003366 !important;
+}
+
+.module caption {
+    background-color: #e6f2ff !important;
+    color: #003366 !important;
+}
+
+fieldset {
+    border-color: #99ccff !important;
+}
+
+input, select, textarea {
+    background-color: #ffffff !important;
+    color: #003366 !important;
+    border: 1px solid #b3d1ff !important;
+}
+
+.selector-chosen {
+    background-color: #f0f8ff !important;
+    color: #003366 !important;
+}

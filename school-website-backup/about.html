@@ -1,0 +1,88 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}About Us - M.N.R.I. High School{% endblock %}
+
+{% block extra_css %}
+<!-- GSAP -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+{% endblock %}
+
+{% block content %}
+  <!-- About Hero Section -->
+  <section class="hero" style="
+    background: linear-gradient(135deg, #a3a3a3, #2e2e3f);  /* Optional dark gradient background */
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+  ">
+    <div class="hero-content" style="
+      background: rgba(223, 223, 223, 0.614);
+      border-radius: 20px;
+      padding: 3rem;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      box-shadow: 0 8px 32px rgba(232, 232, 232, 0.3);
+      border: 1px solid rgba(228, 228, 228, 0.533);
+      color: white;
+      text-align: center;
+      max-width: 600px;
+      width: 90%;
+    ">
+      <h1 class="hero-title" style="margin-bottom: 1rem;">About M.N.R.I High School</h1>
+      <p class="hero-subtitle">Shaping bright futures with care and commitment</p>
+    </div>
+  </section>
+
+  <!-- About Content Section -->
+  <section class="intro-section">
+    <h2>Our Vision & Mission</h2>
+    <p>At M.N.R.I High School, we believe in holistic development, innovation in learning, and excellence in education.</p>
+    
+    <!-- Photo -->
+    <img src="{% static 'images/exam-3588192_1280.jpg' %}" alt="Vision and Mission" style="width: 100%; max-width: 600px; margin-top: 20px; border-radius: 10px;">
+  </section>
+
+  <!-- History Section -->
+  <section class="cards">
+    <div class="card">
+      <h3>🏫 Our History</h3>
+      <p>Founded in 2005, we've grown into a hub for academic excellence and creative exploration.</p>
+    </div>
+    <div class="card">
+      <h3>👨‍🏫 Our Educators</h3>
+      <p>Our experienced, passionate faculty creates a safe and motivating environment for all students.</p>
+    </div>
+    <div class="card">
+      <h3>🌱 Our Philosophy</h3>
+      <p>We aim to empower every child to become a responsible and global citizen.</p>
+    </div>
+  </section>
+
+  <!-- Values Section -->
+  <section class="intro-section">
+    <h2>Our Core Values</h2>
+    <div class="values-grid">
+      <div class="value-item">
+        <h3>🎯 Excellence</h3>
+        <p>We strive for academic excellence and personal growth in all our endeavors.</p>
+      </div>
+      <div class="value-item">
+        <h3>🤝 Community</h3>
+        <p>Building strong relationships and fostering a sense of belonging.</p>
+      </div>
+      <div class="value-item">
+        <h3>💡 Innovation</h3>
+        <p>Embracing new ideas and creative approaches to learning.</p>
+      </div>
+      <div class="value-item">
+        <h3>🌍 Global Perspective</h3>
+        <p>Preparing students for a connected and diverse world.</p>
+      </div>
+    </div>
+  </section>
+{% endblock %}
