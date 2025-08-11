@@ -140,6 +140,10 @@ media/
 # Static files (collected)
 staticfiles/
 
+# Large static files (images, etc.)
+static/images/
+static/media/
+
 # Environment variables
 .env
 
